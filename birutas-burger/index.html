@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Birutas Burger Delivery — sabor, qualidade e muito mais! Peça pelo WhatsApp.">
+  <meta name="theme-color" content="#101010">
+  <title>Birutas Burger | Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topline">🍔 DELIVERY • PEÇA SEM SAIR DE CASA</div>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="Birutas Burger - início">
+      <span class="brand-mark">B</span>
+      <span>BIRUTAS <b>BURGER</b><small>DELIVERY</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#promocao">Promoção</a><a href="#contato">Contato</a>
+    </nav>
+    <button class="cart-open" id="open-cart" type="button" aria-label="Abrir carrinho">
+      <span>🛒</span> Carrinho <strong id="cart-count">0</strong>
+    </button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">SABOR QUE CHEGA ATÉ VOCÊ</span>
+        <h1>A FOME BATEU?<br><em>A GENTE RESOLVE!</em></h1>
+        <p>Hambúrgueres caprichados, combinações irresistíveis e muito sabor no conforto da sua casa.</p>
+        <a class="btn btn-primary" href="#cardapio">ESCOLHA SEU LANCHE <span>→</span></a>
+        <div class="hero-note"><span>★</span> Sabor, qualidade e muito mais!</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-glow"></div>
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000&auto=format&fit=crop&q=85" alt="Hambúrguer suculento com queijo e salada">
+        <div class="hero-sticker">FEITO<br>COM<br><b>SABOR!</b></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><span>🍔</span><p><b>Cardápio variado</b><small>Tem opção para todo gosto</small></p></div>
+      <div><span>🛵</span><p><b>Só delivery</b><small>Receba no conforto de casa</small></p></div>
+      <div><span>💳</span><p><b>Várias formas</b><small>Pix, cartão ou dinheiro</small></p></div>
+    </section>
+
+    <section class="menu-section section" id="cardapio">
+      <div class="section-heading">
+        <span class="eyebrow">ESCOLHA O SEU FAVORITO</span>
+        <h2>NOSSO <em>CARDÁPIO</em></h2>
+        <p>Confira as opções e monte seu pedido.</p>
+      </div>
+      <div class="category-tabs" id="category-tabs" aria-label="Categorias do cardápio">
+        <button class="tab active" data-category="Todos">Todos</button>
+        <button class="tab" data-category="Clássicos">Clássicos</button>
+        <button class="tab" data-category="Menu Birutas">Menu Birutas</button>
+        <button class="tab" data-category="Especiais">Especiais</button>
+      </div>
+      <div class="products-grid" id="products-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="promo section" id="promocao">
+      <div class="promo-icon">🎁</div>
+      <div><span class="eyebrow">TEM MIMO POR AQUI!</span><h2>PEÇA ATÉ R$ 15,00<br><em>E GANHE UMA CAÇULINHA!</em></h2><p>Consulte as condições da promoção no atendimento.</p></div>
+      <div class="promo-burst">BRINDE<br>ESPECIAL</div>
+    </section>
+
+    <section class="hours section" id="contato">
+      <div><span class="eyebrow">ESTAMOS TE ESPERANDO</span><h2>PEÇA O SEU <em>AGORA!</em></h2><p>Atendimento exclusivamente por delivery.</p></div>
+      <div class="hours-card">
+        <h3>⏰ Horário de funcionamento</h3>
+        <p><span>Segunda a sexta</span><b>18h às 01h</b></p>
+        <p><span>Sábado e domingo</span><b>18h às 02h</b></p>
+        <a href="https://wa.me/5582999396478" target="_blank" rel="noopener" class="whatsapp-link">Falar pelo WhatsApp ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#inicio"><span class="brand-mark">B</span><span>BIRUTAS <b>BURGER</b><small>DELIVERY</small></span></a>
+    <p>Sabor, qualidade e muito mais!</p>
+    <small>© <span id="year"></span> Birutas Burger. Todos os direitos reservados.</small>
+  </footer>
+
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-head"><div><span class="eyebrow">SEU PEDIDO</span><h2 id="cart-title">Meu carrinho <span>🛒</span></h2></div><button class="icon-close" id="close-cart" aria-label="Fechar carrinho">×</button></div>
+      <div class="drawer-body" id="cart-items"></div>
+      <div class="drawer-foot">
+        <div class="summary-line"><span>Subtotal</span><b id="cart-subtotal">R$ 0,00</b></div>
+        <div class="summary-line"><span>Entrega</span><b class="pending" id="cart-delivery">A confirmar</b></div>
+        <div class="summary-total"><span>Total</span><b id="cart-total">R$ 0,00</b></div>
+        <p class="delivery-note">A taxa de entrega será confirmada pela lanchonete no WhatsApp.</p>
+        <button class="btn btn-primary btn-full" id="go-checkout">CONTINUAR PEDIDO →</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="checkout-overlay" aria-hidden="true">
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="drawer-head"><div><span class="eyebrow">SÓ FALTA UM PASSO</span><h2 id="checkout-title">Finalizar pedido</h2></div><button class="icon-close" id="close-checkout" aria-label="Fechar">×</button></div>
+      <form id="checkout-form">
+        <div class="form-grid">
+          <label>Seu nome *<input name="nome" autocomplete="name" required placeholder="Nome completo"></label>
+          <label>Telefone *<input name="telefone" autocomplete="tel" required inputmode="tel" placeholder="(82) 99999-9999"></label>
+          <label class="wide">Endereço completo *<input name="endereco" autocomplete="street-address" required placeholder="Rua, número, complemento"></label>
+          <label>Bairro *<input name="bairro" required placeholder="Seu bairro"></label>
+          <label>Ponto de referência<input name="referencia" placeholder="Próximo a..."></label>
+          <label class="wide">Forma de pagamento *
+            <select name="pagamento" id="payment-method" required>
+              <option value="">Selecione</option><option>Pix</option><option>Cartão de débito</option><option>Cartão de crédito</option><option>Dinheiro</option>
+            </select>
+          </label>
+          <label class="wide hidden" id="change-field">Precisa de troco? Informe para quanto
+            <input name="troco" placeholder="Ex.: R$ 50,00">
+          </label>
+        </div>
+        <div class="checkout-summary"><div class="summary-line"><span>Subtotal dos produtos</span><b id="checkout-subtotal">R$ 0,00</b></div><div class="summary-line"><span>Entrega</span><b>A confirmar</b></div><p>A taxa e o total final serão confirmados pela equipe no WhatsApp.</p></div>
+        <button class="btn btn-primary btn-full" type="submit">ENVIAR PEDIDO PELO WHATSAPP ↗</button>
+        <p class="form-privacy">O WhatsApp abrirá com o resumo preenchido. Confira e toque em enviar.</p>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
